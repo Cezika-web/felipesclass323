@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Felipe — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Vocabulário em contexto — Spider-Man e storytelling</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Felipe &nbsp;•&nbsp;
+            <strong>Data:</strong> 23/03/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Aula focada em storytelling no passado, revisão do pós-aula anterior e vocabulário em contexto com cenas de Spider-Man.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              A aula começou com Felipe contando, em inglês, uma situação real do fim de semana: ele ficou preso no banheiro por causa da <strong>door knob</strong> / maçaneta quebrada e precisou improvisar uma solução usando <em>rope</em>, <em>hammer</em>, <em>screwdriver</em> e <em>wrench</em>. Esse momento foi muito positivo para o <strong>talk time</strong>, porque ele conseguiu sustentar uma narrativa longa e comunicar bem a ideia principal mesmo quando faltou alguma palavra.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Durante essa primeira parte, revisamos principalmente o uso do <strong>past tense</strong>, com atenção especial para verbos irregulares e para escolhas mais naturais, como <em>left</em>, <em>did</em> e <em>put the door in its place</em>. Também retomamos pontos da aula anterior, como <strong>outsourcing</strong>, <strong>contract / contractor</strong>, <strong>work from home</strong> e <strong>throughout their lives</strong>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Na segunda parte, fizemos uma aula de <strong>vocabulário em contexto</strong> com trechos de Spider-Man. Em vez de apenas traduzir palavras isoladas, trabalhamos o significado delas dentro da cena e da intenção do personagem. Entre os itens estudados, apareceram expressões e palavras como <em>spell</em>, <em>prove it</em>, <em>kind of defeats the whole thing</em>, <em>tingle thing</em>, <em>crawl around</em>, <em>plenty</em>, <em>stick</em>, <em>roof</em>, <em>cobweb</em>, <em>random guy</em>, <em>get away</em> e <em>sweet view</em>.
+            </p>
+            <p style="margin:0;">
+              O foco central da aula foi mostrar que aprender vocabulário fica mais forte quando a palavra aparece dentro de uma história, de um problema real ou de uma cena específica. A participação do Felipe foi boa, especialmente ao tentar inferir significado pelo contexto, mesmo quando a palavra ainda não estava totalmente clara.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Get away</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) fugir / escapar / se afastar de tudo</em><br>
+                <small>He wants to get away from all the problems.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Defeat the whole thing</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) estragar toda a lógica / tornar tudo inútil</em><br>
+                <small>That kind of defeats the whole thing.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Vocabulário da narrativa inicial</h3>
+            <ul>
+              <li><strong>tenant</strong> – inquilino(a)</li>
+              <li><strong>door knob</strong> – maçaneta</li>
+              <li><strong>lock</strong> – fechadura</li>
+              <li><strong>rope</strong> – corda</li>
+              <li><strong>hammer</strong> – martelo</li>
+              <li><strong>screwdriver</strong> – chave de fenda</li>
+              <li><strong>wrench</strong> – chave / chave inglesa</li>
+              <li><strong>panic attack</strong> – crise de pânico</li>
+              <li><strong>second floor</strong> – segundo andar</li>
+              <li><strong>work from home</strong> – trabalhar de casa</li>
+            </ul>
+
+            <h3>Revisão da aula anterior</h3>
+            <ul>
+              <li><strong>outsourcing</strong> – terceirização</li>
+              <li><strong>contract</strong> – contrato / contratar (dependendo do contexto)</li>
+              <li><strong>contractor</strong> – contratado / terceirizado</li>
+              <li><strong>throughout their lives</strong> – ao longo da vida / durante toda a vida</li>
+            </ul>
+
+            <h3>Vocabulário do vídeo</h3>
+            <ul>
+              <li><strong>string theory</strong> – teoria das cordas</li>
+              <li><strong>multidimensional reality</strong> – realidade multidimensional</li>
+              <li><strong>matter displacement</strong> – deslocamento de matéria</li>
+              <li><strong>spell</strong> – feitiço</li>
+              <li><strong>prove it</strong> – prove isso</li>
+              <li><strong>the tingle thing</strong> – “o sentido aranha” / aquela sensação de arrepio</li>
+              <li><strong>crawl around</strong> – engatinhar / se mover rastejando</li>
+              <li><strong>plenty</strong> – demais / mais do que suficiente</li>
+              <li><strong>stick</strong> – grudar / colar</li>
+              <li><strong>roof</strong> – telhado / topo da casa</li>
+              <li><strong>cobweb</strong> – teia de aranha</li>
+              <li><strong>ouch</strong> – ai! / expressão de dor</li>
+              <li><strong>the real one</strong> – o verdadeiro / o original</li>
+              <li><strong>random guy</strong> – cara aleatório</li>
+              <li><strong>advertising / ad</strong> – propaganda / anúncio</li>
+              <li><strong>get away</strong> – escapar / se afastar</li>
+              <li><strong>left</strong> – restante / que sobrou</li>
+              <li><strong>sweet view</strong> – vista legal / vista muito boa</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>I went to Sorocaba with my brother.</li>
+              <li>We came back home after lunch.</li>
+              <li>The door knob broke and the door would not open anymore.</li>
+              <li>I had a panic attack.</li>
+              <li>We used a rope, a hammer, a screwdriver and a wrench.</li>
+              <li>I hope the next situation is better.</li>
+              <li>That kind of defeats the whole thing.</li>
+              <li>You have to keep trying until you find the real one.</li>
+              <li>He wants to get away from everything.</li>
+              <li>That was a sweet view.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Irregular verbs no passado:</strong> atenção para formas como <em>leave → left</em> e <em>do → did</em>. Em alguns momentos, Felipe quis contar a história no passado, mas usou forma de presente ou criou um passado regular por impulso.</li>
+              <li><strong>Melhor estratégia quando não souber o passado:</strong> usar <em>did + verbo base</em> pode ser uma saída melhor do que inventar uma forma irregular. Ex.: em vez de arriscar uma forma errada, montar a frase com <em>did</em> pode soar mais controlado.</li>
+              <li><strong>Home office x work from home:</strong> <em>home office</em> é mais o escritório / estrutura em casa; para a ação, o mais natural é <em>I work from home</em>.</li>
+              <li><strong>Door knob x lock:</strong> o problema da história não era exatamente a <em>lock</em>, mas a <em>door knob</em>.</li>
+              <li><strong>Panic crisis → panic attack:</strong> para falar “crise de pânico”, o mais natural é <em>panic attack</em>.</li>
+              <li><strong>Put the door in its place:</strong> aqui o correto é <em>its</em> (possessivo), e não <em>it's</em>.</li>
+              <li><strong>Pronúncia:</strong> reforço na pronúncia de <em>screwdriver</em>, <em>wrench</em>, <em>spell</em>, <em>plenty</em> e <em>cobweb</em>, por serem palavras menos frequentes no uso cotidiano do aluno.</li>
+              <li><strong>Vocabulário em contexto:</strong> Felipe foi incentivado a não depender só de tradução direta, mas a entender a função da palavra dentro da cena, especialmente em expressões como <em>defeats the whole thing</em> e <em>sweet view</em>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <a
+              class="media-btn"
+              href="https://youtu.be/CQsFitBoKTo"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">56%</span></td>
+                <td class="talk-time">~34 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Felipe</span></td>
+                <td><span class="talk-percent">44%</span></td>
+                <td class="talk-time">~26 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Lembrar de ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2026 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
